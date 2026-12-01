@@ -1,6 +1,6 @@
 import { CheckCircle2, Send } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { sendDemoRequest } from '../../lib/demoRequest';
+import { DEMO_SEND_ERROR, demoRequestEmailLink, sendDemoRequest } from '../../lib/demoRequest';
 import { Reveal } from '../animations/Reveal';
 import { Container } from '../ui/Container';
 
@@ -8,11 +8,12 @@ interface FormState {
   name: string;
   email: string;
   organisation: string;
+  comments: string;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const initialState: FormState = { name: '', email: '', organisation: '' };
+const initialState: FormState = { name: '', email: '', organisation: '', comments: '' };
 
 /**
  * Demo-request form. A valid submission is emailed to info@lgstech.co.
@@ -30,7 +31,7 @@ export function CTA() {
     if (!values.name.trim()) nextErrors.name = 'Enter your name.';
     if (!values.email.trim()) {
       nextErrors.email = 'Enter your work email.';
-    } else if (!EMAIL_PATTERN.test(values.email)) {
+    } else if (!EMAIL_PATTERN.test(values.email.trim())) {
       nextErrors.email = 'Enter a valid email address.';
     }
     if (!values.organisation.trim())
@@ -51,7 +52,7 @@ export function CTA() {
       setSubmitted(true);
     } catch {
       setSubmitError(
-        'We could not send that request. Email info@lgstech.co and we will arrange the demo.',
+        DEMO_SEND_ERROR,
       );
     } finally {
       setSending(false);
@@ -88,10 +89,10 @@ export function CTA() {
                       aria-hidden="true"
                     />
                     <p className="mt-4 text-lg font-semibold text-ink-900">
-                      Demo request sent
+                      Demo request submitted
                     </p>
                     <p className="mt-2 text-sm text-ink-500">
-                      The LGS team will reply at the email you entered. This
+                      Your request was accepted for delivery to the LGS team. This
                       does not create an account or start a trial.
                     </p>
                   </div>
@@ -194,6 +195,21 @@ export function CTA() {
                       )}
                     </div>
 
+                    <div>
+                      <label htmlFor="cta-comments" className="text-sm font-medium text-ink-700">
+                        Comments (optional)
+                      </label>
+                      <textarea
+                        id="cta-comments"
+                        rows={4}
+                        maxLength={4000}
+                        value={form.comments}
+                        onChange={(event) => setForm({ ...form, comments: event.target.value })}
+                        placeholder="Tell us what you would like to see in the demo."
+                        className="mt-1.5 w-full resize-y rounded-lg border border-border px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-brand-600"
+                      />
+                    </div>
+
                     <button
                       type="submit"
                       disabled={sending}
@@ -203,9 +219,13 @@ export function CTA() {
                       <Send className="size-4" aria-hidden="true" />
                     </button>
                     {submitError && (
-                      <p role="alert" className="text-center text-xs text-brand-600">
-                        {submitError}
-                      </p>
+                      <div role="alert" className="space-y-2 text-center text-xs text-brand-600">
+                        <p>{submitError}</p>
+                        <a href={demoRequestEmailLink(form)} className="block font-semibold underline">
+                          Email this request to info@lgstech.co
+                        </a>
+                        <p>Opens your email app with your details and comments. You still need to press Send.</p>
+                      </div>
                     )}
                     <p className="text-center text-xs text-ink-300">
                       This emails the LGS team. It does not create an account or
