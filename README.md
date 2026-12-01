@@ -92,3 +92,18 @@ export default defineConfig([
 ])
 
 ```
+
+## Demo form delivery
+
+The optional Comments field is included in the enquiry sent to `info@lgstech.co`.
+FormSubmit must be activated from that mailbox. Check Inbox and Spam for its
+activation email. Browser acceptance does not establish inbox delivery: verify a
+labelled test arrives before treating automatic delivery as operational.
+
+The form times out after 20 seconds and requires an explicit success response.
+On failure it preserves the entered values and offers an email draft containing
+all details and comments. The visitor must send that draft themselves. This is
+an alternative route, not an automatic retry, because a timed-out request may
+still have been delivered.
+
+Run `node scripts/test-demo-request.mjs` for request/response and fallback checks.
