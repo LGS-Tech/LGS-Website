@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Building2,
+  CalendarCheck,
   MapPin,
   Radio,
   Sparkles,
@@ -12,6 +13,7 @@ import { Container } from '../ui/Container';
 import { LiveBadge } from '../ui/LiveBadge';
 import { dashboardStats, incidents } from '../../data/incidents';
 import { SENTINEL_APP_URL } from '../../lib/appUrl';
+import { DEMO_FORM_URL } from '../../lib/demoForm';
 
 const previewIncidents = [incidents[1], incidents[2]];
 
@@ -50,6 +52,19 @@ export function Hero() {
             </Button>
             <Button href="#pricing" size="lg" variant="outline">
               Explore Pricing
+            </Button>
+          </div>
+
+          <div className="mt-4">
+            <Button
+              href={DEMO_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              variant="ghost"
+              icon={<CalendarCheck className="size-4" aria-hidden="true" />}
+            >
+              Request a Demo
             </Button>
           </div>
 
